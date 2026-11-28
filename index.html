@@ -39,6 +39,22 @@
 <link rel="stylesheet" href="assistant-widget-v4.css">
 <link rel="stylesheet" href="assistant-widget-v4.1.css">
 <link rel="stylesheet" href="assistant-widget-v4.2.css">
+<style>
+.ai-particle-widget{min-width:0;width:100%;align-self:center;grid-column:1/-1;max-width:100%;color:#30463d}
+.ai-particle-widget .ap-stage{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;background:radial-gradient(ellipse at 50% 43%,#20352d 0%,#101c18 50%,#080e0c 100%);border:1px solid #33473e;box-shadow:inset 0 0 36px #0007}
+.ai-particle-widget canvas{display:block;width:100%;height:clamp(270px,65vw,400px);touch-action:pan-y}
+.ai-particle-widget .ap-top{position:absolute;inset:17px 17px auto;display:flex;justify-content:space-between;font-size:9px;letter-spacing:.13em;color:#b6c9ba;pointer-events:none}
+.ai-particle-widget .ap-fallback{position:absolute;inset:0;display:grid;place-items:center;color:#f0f5ec;font-weight:700;pointer-events:none}
+.ai-particle-widget.ap-ready .ap-fallback{display:none}
+.ai-particle-widget .ap-controls{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:15px 0 8px}
+.ai-particle-widget button{appearance:none;border:1px solid #91a49a;background:#f6f7f2;color:#263c31;font:inherit;font-size:11px;font-weight:700;letter-spacing:.04em;padding:9px 13px;border-radius:999px;cursor:pointer;min-height:44px}
+.ai-particle-widget button[aria-pressed=true]{background:#20372d;color:#fff;border-color:#20372d}
+.ai-particle-widget button:focus-visible,.ai-particle-widget a:focus-visible{outline:2px solid #526f60;outline-offset:3px}
+.ai-particle-widget .ap-hint,.ai-particle-widget .ap-context{font-size:12px;text-align:center;margin:8px 0;color:#43594e}
+.ai-particle-widget .ap-link{display:block;text-align:center;font-size:13px;font-weight:650;color:#30463d}
+.ai-particle-widget .ap-context summary{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.ai-particle-widget *{scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
 <div class="paper-grain" aria-hidden="true"></div>
@@ -227,17 +243,21 @@
       <p>La utilizo para acelerar análisis, aprendizaje, desarrollo, pruebas y documentación.</p>
       <p><strong>Las decisiones sobre el problema, los límites, la validación y lo que se despliega siguen siendo responsabilidad mía.</strong></p>
     </div>
-    <div class="ai-visual" aria-label="Áreas en las que aplico inteligencia artificial">
-      <div class="ai-grid-bg" aria-hidden="true"></div>
-      <div class="ai-core"><span>IA</span><small>capa transversal</small></div>
-      <div class="ai-orbit ai-orbit-1" aria-hidden="true"></div>
-      <div class="ai-orbit ai-orbit-2" aria-hidden="true"></div>
-      <div class="ai-node ai-node-1"><b>Agentes</b><small>interacción</small></div>
-      <div class="ai-node ai-node-2"><b>Datos</b><small>contexto</small></div>
-      <div class="ai-node ai-node-3"><b>Automatización</b><small>procesos</small></div>
-      <div class="ai-node ai-node-4"><b>Producto</b><small>experiencia</small></div>
-      <div class="ai-node ai-node-5"><b>Análisis</b><small>decisiones</small></div>
-      <div class="ai-node ai-node-6"><b>Validación</b><small>control</small></div>
+    <div class="ai-particle-widget" data-particle-widget aria-label="Inteligencia artificial y proyectos interactivos">
+      <div class="ap-stage">
+        <canvas aria-hidden="true"></canvas>
+        <div class="ap-fallback">IA · FARO · UNDERYARD</div>
+        <div class="ap-top" aria-hidden="true"><span>INTELIGENCIA EN MOVIMIENTO</span><span>●</span></div>
+      </div>
+      <div class="ap-controls" role="group" aria-label="Seleccionar proyecto">
+        <button type="button" data-ap="0" aria-pressed="true">IA</button>
+        <button type="button" data-ap="1" aria-pressed="false">FARO</button>
+        <button type="button" data-ap="2" aria-pressed="false">UNDERYARD</button>
+        <button type="button" class="ap-pause" aria-label="Pausar animación" aria-pressed="false">Ⅱ</button>
+      </div>
+      <p class="ap-hint">Toca y arrastra para dispersar y reagrupar.</p>
+      <a class="ap-link" href="#trabajo">Explorar proyectos ↗</a>
+      <details class="ap-context"><summary>Áreas de aplicación de la IA</summary><p>Agentes · Datos · Automatización · Producto · Análisis · Validación.</p></details>
     </div>
   </div>
 </section>
@@ -428,5 +448,42 @@ window.PORTFOLIO_ASSISTANT_CONFIG={
 </script>
 <script src="assistant-widget.js"></script>
 <script src="app-v4.js"></script>
+<script>
+(()=>{'use strict';
+const root=document.querySelector('[data-particle-widget]');if(!root)return;
+const canvas=root.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'),mask=document.createElement('canvas'),mc=mask.getContext('2d',{willReadFrequently:true});
+const names=['IA','FARO','UNDERYARD'],links=['#trabajo','project-faro.html','project-underyard.html'];
+const controls=[...root.querySelectorAll('[data-ap]')],pause=root.querySelector('.ap-pause'),link=root.querySelector('.ap-link');
+const assets=[null,{url:'assets/faro-app-home.png',crop:[24,27,162,41],kind:'faro'},{url:'assets/underyard-title.jpg',crop:[398,37,402,198],kind:'under'}];
+let W=0,H=0,dpr=1,particles=[],ambient=[],maps=[],sources=[],idx=0,raf=0,previous=0,elapsed=0,visible=true,paused=reduced.matches,pointer=null,manual=false,ready=false;
+const rand=(a,b)=>a+Math.random()*(b-a),clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+const polygon=[[0.02,.43],[.07,.29],[.18,.22],[.25,.23],[.34,.06],[.45,0],[.60,.02],[.70,.20],[.82,.24],[.96,.18],[.96,.42],[1,.56],[.98,.79],[.85,.87],[.66,.87],[.55,1],[.45,.97],[.34,.88],[.12,.87],[.01,.72]];
+function inside(x,y){let yes=false;for(let i=0,j=polygon.length-1;i<polygon.length;j=i++){const a=polygon[i],b=polygon[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])yes=!yes}return yes}
+function load(a){if(!a)return Promise.resolve(null);return new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src=a.url})}
+function createMap(i,n){const a=assets[i],im=sources[i];let mw=360,mh=180;mask.width=mw;mask.height=mh;
+if(im){const [sx,sy,sw,sh]=a.crop;let scale=Math.min(mw/sw,mh/sh);let dw=sw*scale,dh=sh*scale,ox=(mw-dw)/2,oy=(mh-dh)/2;mc.drawImage(im,sx,sy,sw,sh,ox,oy,dw,dh);
+const raw=mc.getImageData(0,0,mw,mh).data;let pts=[];
+for(let y=0;y<mh;y+=1)for(let x=0;x<mw;x+=1){let p=(y*mw+x)*4,r=raw[p],g=raw[p+1],b=raw[p+2],alpha=raw[p+3];if(alpha<220)continue;let luminance=.2126*r+.7152*g+.0722*b;
+if(a.kind==='faro'){if(luminance<65)continue}else{if(!inside((x-ox)/dw,(y-oy)/dh)||luminance<38)continue}
+pts.push({x:(x-mw/2)/mw,y:(y-mh/2)/mw,r,g,b})}
+if(pts.length){pts.sort((a,b)=>a.x-b.x||a.y-b.y);return Array.from({length:n},(_,k)=>pts[Math.floor(k*pts.length/n)])}}
+mc.clearRect(0,0,mw,mh);let size=138;mc.font='800 '+size+'px Arial';size*=Math.min(1,330/mc.measureText(names[i]).width);mc.font='800 '+size+'px Arial';mc.fillStyle='#eff8ef';mc.textAlign='center';mc.textBaseline='middle';mc.fillText(names[i],mw/2,mh/2);const raw=mc.getImageData(0,0,mw,mh).data;let pts=[];for(let x=0;x<mw;x++)for(let y=0;y<mh;y++)if(raw[(y*mw+x)*4+3]>140)pts.push({x:(x-mw/2)/mw,y:(y-mh/2)/mw,r:235,g:248,b:239});return Array.from({length:n},(_,k)=>pts[Math.floor(k*pts.length/n)]||{x:0,y:0,r:235,g:248,b:239})}
+function target(p,t){const scale=Math.min(W*.84,H*1.55);p.tx=W/2+t.x*scale;p.ty=H*.48+t.y*scale;p.tr=t.r;p.tg=t.g;p.tb=t.b}
+function select(i){idx=i;elapsed=0;controls.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));link.href=links[i];link.textContent=i?'Explorar '+names[i]+' ↗':'Explorar proyectos ↗';if(!ready)return;particles.sort((a,b)=>a.x-b.x||a.y-b.y);particles.forEach((p,k)=>{target(p,maps[i][k]);if(paused||reduced.matches){p.x=p.tx;p.y=p.ty;p.r=p.tr;p.g=p.tg;p.b=p.tb}else{p.vx+=rand(-2,2);p.vy+=rand(-2,2)}});if(paused||reduced.matches)draw(0,false)}
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;W=w;H=h;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);const n=W<500?2200:3500;maps=names.map((_,i)=>createMap(i,n));particles=maps[idx].map(t=>{let p={vx:0,vy:0,r:t.r,g:t.g,b:t.b,phase:rand(0,6.283),size:rand(.5,1.1)};target(p,t);p.x=p.tx;p.y=p.ty;return p});ambient=Array.from({length:W<500?400:650},()=>({a:rand(0,6.283),q:rand(.3,1),speed:rand(.07,.26),size:rand(.35,1.05)}));draw(0,false)}
+function draw(t,move,dt=1){ctx.clearRect(0,0,W,H);const cx=W/2,cy=H*.48,R=Math.min(W*.48,H*.48);for(const a of ambient){const ang=a.a+t*a.speed,rad=R*(.4+a.q*.8)+Math.sin(ang*4+t*.75)*12;let x=cx+Math.cos(ang)*rad,y=cy+Math.sin(ang)*rad*.8;if(pointer&&move){let dx=x-pointer.x,dy=y-pointer.y,d=Math.hypot(dx,dy);if(d<80){x+=dx/(d||1)*(80-d)*.6;y+=dy/(d||1)*(80-d)*.6}}ctx.fillStyle='rgba(173,214,187,'+(.12+a.q*.28)+')';ctx.fillRect(x,y,a.size,a.size)}
+for(const p of particles){if(move){const wave=Math.sin(t*1.65+p.ty*.045+p.phase*.25),sway=Math.cos(t*1.3+p.tx*.043);p.vx+=((p.tx-p.x)*.035+wave*.19)*dt;p.vy+=((p.ty-p.y)*.035+sway*.19)*dt;if(pointer){let dx=p.x-pointer.x,dy=p.y-pointer.y,d=Math.hypot(dx,dy);if(d<88){let f=(1-d/88)*4.4;p.vx+=((dx-dy*.42)/(d||1)*f+pointer.dx*.06)*dt;p.vy+=((dy+dx*.42)/(d||1)*f+pointer.dy*.06)*dt}}p.vx*=Math.pow(.86,dt);p.vy*=Math.pow(.86,dt);p.x+=p.vx*dt;p.y+=p.vy*dt;let mix=1-Math.pow(.91,dt);p.r+=(p.tr-p.r)*mix;p.g+=(p.tg-p.g)*mix;p.b+=(p.tb-p.b)*mix}ctx.fillStyle='rgb('+Math.round(p.r)+','+Math.round(p.g)+','+Math.round(p.b)+')';ctx.fillRect(p.x,p.y,p.size,p.size)}
+}
+function tick(ms){raf=0;if(!visible||paused||document.hidden)return;let dt=previous?clamp((ms-previous)/16.67,0,2):1;previous=ms;if(!pointer&&!manual){elapsed+=dt*16.67;if(elapsed>7000)select((idx+1)%names.length)}draw(ms/1000,true,dt);raf=requestAnimationFrame(tick)}
+function schedule(){if(raf)cancelAnimationFrame(raf);raf=0;previous=0;if(ready&&visible&&!paused&&!document.hidden)raf=requestAnimationFrame(tick)}
+function setPause(v){paused=v;pause.setAttribute('aria-pressed',String(v));pause.setAttribute('aria-label',v?'Reanudar animación':'Pausar animación');pause.textContent=v?'▶':'Ⅱ';if(v){pointer=null;particles.forEach(p=>{p.x=p.tx;p.y=p.ty;p.r=p.tr;p.g=p.tg;p.b=p.tb});draw(0,false)}schedule()}
+function move(e){if(paused||reduced.matches)return;if(e.pointerType==='touch'&&(!pointer||pointer.id!==e.pointerId))return;const b=canvas.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;pointer={id:e.pointerId,x,y,dx:pointer?clamp(x-pointer.x,-20,20):0,dy:pointer?clamp(y-pointer.y,-20,20):0};elapsed=0}
+canvas.addEventListener('pointerdown',e=>{if(paused||reduced.matches)return;pointer={id:e.pointerId,x:e.offsetX,y:e.offsetY,dx:0,dy:0};try{canvas.setPointerCapture(e.pointerId)}catch{}move(e)});canvas.addEventListener('pointermove',move);for(const event of ['pointerup','pointercancel','pointerleave','lostpointercapture'])canvas.addEventListener(event,()=>{pointer=null;elapsed=0});
+controls.forEach((b,i)=>b.addEventListener('click',()=>{manual=true;select(i)}));pause.addEventListener('click',()=>{manual=false;setPause(!paused)});
+document.addEventListener('visibilitychange',schedule);if(reduced.addEventListener)reduced.addEventListener('change',e=>setPause(e.matches));
+Promise.all(assets.map(load)).then(images=>{sources=images;ready=true;resize();root.classList.add('ap-ready');root.dataset.assetStatus=images.slice(1).every(Boolean)?'loaded':'fallback';if(typeof ResizeObserver!=='undefined')new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);if(typeof IntersectionObserver!=='undefined')new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule()}).observe(root);setPause(reduced.matches)});
+})();
+</script>
 </body>
 </html>
