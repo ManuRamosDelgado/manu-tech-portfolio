@@ -42,7 +42,7 @@
 <style>
 .ai-particle-widget{min-width:0;width:100%;align-self:center;grid-column:1/-1;max-width:100%;color:#30463d}
 .ai-particle-widget .ap-stage{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;background:radial-gradient(ellipse at 50% 43%,#20352d 0%,#101c18 50%,#080e0c 100%);border:1px solid #33473e;box-shadow:inset 0 0 36px #0007}
-.ai-particle-widget canvas{display:block;width:100%;height:clamp(270px,65vw,400px);touch-action:pan-y}
+.ai-particle-widget canvas{display:block;width:100%;height:clamp(270px,65vw,400px);touch-action:none}
 .ai-particle-widget .ap-top{position:absolute;inset:17px 17px auto;display:flex;justify-content:space-between;font-size:9px;letter-spacing:.13em;color:#b6c9ba;pointer-events:none}
 .ai-particle-widget .ap-fallback{position:absolute;inset:0;display:grid;place-items:center;color:#f0f5ec;font-weight:700;pointer-events:none}
 .ai-particle-widget.ap-ready .ap-fallback{display:none}
@@ -475,7 +475,7 @@ function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)ret
 function draw(t,move,dt=1){ctx.clearRect(0,0,W,H);const cx=W/2,cy=H*.48,R=Math.min(W*.48,H*.48);for(const a of ambient){const ang=a.a+t*a.speed,rad=R*(.4+a.q*.8)+Math.sin(ang*4+t*.75)*12;let x=cx+Math.cos(ang)*rad,y=cy+Math.sin(ang)*rad*.8;if(pointer&&move){let dx=x-pointer.x,dy=y-pointer.y,d=Math.hypot(dx,dy);if(d<80){x+=dx/(d||1)*(80-d)*.6;y+=dy/(d||1)*(80-d)*.6}}ctx.fillStyle='rgba(173,214,187,'+(.12+a.q*.28)+')';ctx.fillRect(x,y,a.size,a.size)}
 for(const p of particles){if(move){const wave=Math.sin(t*1.65+p.ty*.045+p.phase*.25),sway=Math.cos(t*1.3+p.tx*.043);p.vx+=((p.tx-p.x)*.035+wave*.19)*dt;p.vy+=((p.ty-p.y)*.035+sway*.19)*dt;if(pointer){let dx=p.x-pointer.x,dy=p.y-pointer.y,d=Math.hypot(dx,dy);if(d<88){let f=(1-d/88)*4.4;p.vx+=((dx-dy*.42)/(d||1)*f+pointer.dx*.06)*dt;p.vy+=((dy+dx*.42)/(d||1)*f+pointer.dy*.06)*dt}}p.vx*=Math.pow(.86,dt);p.vy*=Math.pow(.86,dt);p.x+=p.vx*dt;p.y+=p.vy*dt;let mix=1-Math.pow(.91,dt);p.r+=(p.tr-p.r)*mix;p.g+=(p.tg-p.g)*mix;p.b+=(p.tb-p.b)*mix}ctx.fillStyle='rgb('+Math.round(p.r)+','+Math.round(p.g)+','+Math.round(p.b)+')';ctx.fillRect(p.x,p.y,p.size,p.size)}
 }
-function tick(ms){raf=0;if(!visible||paused||document.hidden)return;let dt=previous?clamp((ms-previous)/16.67,0,2):1;previous=ms;if(!pointer&&!manual){elapsed+=dt*16.67;if(elapsed>7000)select((idx+1)%names.length)}draw(ms/1000,true,dt);raf=requestAnimationFrame(tick)}
+function tick(ms){raf=0;if(!visible||paused||document.hidden)return;let dt=previous?clamp((ms-previous)/16.67,0,2):1;previous=ms;if(!pointer){elapsed+=dt*16.67;if(elapsed>(manual?12000:7000)){manual=false;select((idx+1)%names.length)}}draw(ms/1000,true,dt);raf=requestAnimationFrame(tick)}
 function schedule(){if(raf)cancelAnimationFrame(raf);raf=0;previous=0;if(ready&&visible&&!paused&&!document.hidden)raf=requestAnimationFrame(tick)}
 function setPause(v){paused=v;pause.setAttribute('aria-pressed',String(v));pause.setAttribute('aria-label',v?'Reanudar animación':'Pausar animación');pause.textContent=v?'▶':'Ⅱ';if(v){pointer=null;particles.forEach(p=>{p.x=p.tx;p.y=p.ty;p.r=p.tr;p.g=p.tg;p.b=p.tb});draw(0,false)}schedule()}
 function move(e){if(paused||reduced.matches)return;if(e.pointerType==='touch'&&(!pointer||pointer.id!==e.pointerId))return;const b=canvas.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;pointer={id:e.pointerId,x,y,dx:pointer?clamp(x-pointer.x,-20,20):0,dy:pointer?clamp(y-pointer.y,-20,20):0};elapsed=0}
