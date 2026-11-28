@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="Manu Ramos Delgado — Portfolio">
 <meta property="og:url" content="https://manuramosdelgado.github.io/manu-tech-portfolio/">
 <meta property="og:title" content="Manu Ramos Delgado — IA aplicada, sistemas y automatización">
-<meta property="og:description" content="Portfolio profesional de IA aplicada y desarrollo de videojuegos: FARO y UNDERYARD, proyectos en evolución.">
+<meta property="og:description" content="Portfolio profesional de IA aplicada y desarrollo de videojuegos: FARO, MANU OS y UNDERYARD, proyectos en evolución.">
 <meta property="og:image" content="https://manuramosdelgado.github.io/manu-tech-portfolio/assets/share-card.png?v=1">
 <meta property="og:image:secure_url" content="https://manuramosdelgado.github.io/manu-tech-portfolio/assets/share-card.png?v=1">
 <meta property="og:image:type" content="image/png">
@@ -29,7 +29,7 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Manu Ramos Delgado — IA aplicada, sistemas y automatización">
-<meta name="twitter:description" content="FARO y UNDERYARD: agentes de IA y simulación de hormigas en Unity, en desarrollo.">
+<meta name="twitter:description" content="FARO, MANU OS y UNDERYARD: agentes de IA, coordinación tecnológica y simulación en Unity.">
 <meta name="twitter:image" content="https://manuramosdelgado.github.io/manu-tech-portfolio/assets/share-card.png?v=1">
 <link rel="stylesheet" href="styles-v4.css">
 <link rel="stylesheet" href="styles-v4.1.css">
@@ -54,6 +54,7 @@
 .ai-particle-widget .ap-link{display:block;text-align:center;font-size:13px;font-weight:650;color:#30463d}
 .ai-particle-widget .ap-context summary{cursor:pointer}
 @media(prefers-reduced-motion:reduce){.ai-particle-widget *{scroll-behavior:auto!important}}
+.featured-two{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:900px){.featured-two{grid-template-columns:1fr}} .ai-particle-widget .ap-controls{gap:3px}.ai-particle-widget button{padding-inline:9px}
 </style>
 </head>
 <body>
@@ -246,13 +247,14 @@
     <div class="ai-particle-widget" data-particle-widget aria-label="Inteligencia artificial y proyectos interactivos">
       <div class="ap-stage">
         <canvas aria-hidden="true"></canvas>
-        <div class="ap-fallback">IA · FARO · UNDERYARD</div>
+        <div class="ap-fallback">IA · FARO · MANU OS · UNDERYARD</div>
         
       </div>
       <div class="ap-controls" role="group" aria-label="Seleccionar proyecto">
         <button type="button" data-ap="0" aria-pressed="true">IA</button>
         <button type="button" data-ap="1" aria-pressed="false">FARO</button>
-        <button type="button" data-ap="2" aria-pressed="false">UNDERYARD</button>
+        <button type="button" data-ap="2" aria-pressed="false">MANU OS</button>
+        <button type="button" data-ap="3" aria-pressed="false">UNDERYARD</button>
         <button type="button" class="ap-pause" aria-label="Pausar animación" aria-pressed="false">Ⅱ</button>
       </div>
       <p class="ap-hint">Toca y arrastra para dispersar y reagrupar.</p>
@@ -266,7 +268,7 @@
   <div class="shell">
     <div class="section-head work-head">
       <div><span class="section-label">04 · PROYECTOS ACTUALES</span><h2>Lo que estoy construyendo.</h2></div>
-      <p>Dos proyectos independientes en desarrollo, con objetivos distintos y el mismo enfoque: construir, verificar y mejorar. No son productos comerciales terminados.</p>
+      <p>Tres proyectos en desarrollo, con objetivos distintos y el mismo enfoque: construir, verificar y mejorar. No son productos comerciales terminados.</p>
     </div>
     <div class="project-pair featured-two">
       <article class="project-card">
@@ -281,18 +283,29 @@
         </div>
       </article>
       <article class="project-card">
+        <figure class="project-image landscape compact manu-os-cover" aria-label="Esquema conceptual de MANU OS">
+          <img src="assets/manu-os-concept.svg" alt="Diagrama conceptual de coordinación de proyectos, agentes y evidencias en MANU OS" loading="lazy" width="1000" height="620">
+        </figure>
+        <div class="project-copy">
+          <div class="project-meta"><span>02</span><span>ORQUESTACIÓN · SISTEMAS · I+D EN CURSO</span></div>
+          <h3>MANU OS</h3>
+          <p>Sistema federado de coordinación de proyectos, agentes y recursos informáticos. Centraliza el seguimiento, las evidencias, los controles y la recuperación del trabajo sin fusionar los productos independientes.</p>
+          <a href="project-manu-os.html">Explorar el proyecto <span>↗</span></a>
+        </div>
+      </article>
+      <article class="project-card">
         <figure class="project-image landscape compact">
           <img src="assets/underyard-title.jpg" onerror="this.onerror=null;this.src='assets/underyard-concept.svg'" alt="Vista del prototipo de Under Yard, juego de estrategia de hormigas" loading="lazy" width="1440" height="900">
         </figure>
         <div class="project-copy">
-          <div class="project-meta"><span>02</span><span>UNITY · SIMULACIÓN · PROTOTIPO JUGABLE</span></div>
+          <div class="project-meta"><span>03</span><span>UNITY · SIMULACIÓN · PROTOTIPO JUGABLE</span></div>
           <h3>UNDERYARD</h3>
           <p>Juego de estrategia de colonias de hormigas para móviles. Un jardín explorable, recolección, feromonas, rivales y hormiguero subterráneo; en pruebas y evolución activa.</p>
           <a href="project-underyard.html">Explorar el juego <span>↗</span></a>
         </div>
       </article>
     </div>
-    <p class="project-honesty">Estado a noviembre de 2026 · FARO: aplicación privada y laboratorio técnico · UNDERYARD: prototipo jugable, aún no publicado en tiendas.</p>
+    <p class="project-honesty">Estado a noviembre de 2026 · FARO: aplicación privada y laboratorio técnico · MANU OS: sistema interno en desarrollo · UNDERYARD: prototipo jugable, aún no publicado en tiendas.</p>
   </div>
 </section>
 
@@ -417,7 +430,7 @@
   <div class="assistant-messages" id="assistantMessages" aria-live="polite">
     <article class="message assistant-message welcome-message">
       <div class="message-body">
-        <p>Estoy disponible para responder sobre el perfil profesional de Manu.</p>
+        <p>Puedo ayudarte a conocer el perfil profesional de Manu, sus capacidades y sus tres proyectos actuales: FARO, MANU OS y UNDERYARD.</p>
       </div>
     </article>
   </div>
@@ -446,16 +459,16 @@ window.PORTFOLIO_ASSISTANT_CONFIG={
   requireReady:true
 };
 </script>
-<script src="assistant-widget.js"></script>
+<script src="assistant-widget.js?v=current-projects-v4"></script>
 <script src="app-v4.js"></script>
 <script>
 (()=>{'use strict';
 const root=document.querySelector('[data-particle-widget]');if(!root)return;
 const canvas=root.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),mask=document.createElement('canvas'),mc=mask.getContext('2d',{willReadFrequently:true});
-const names=['IA','FARO','UNDERYARD'],links=['#trabajo','project-faro.html','project-underyard.html'];
+const names=['IA','FARO','MANU OS','UNDERYARD'],links=['#trabajo','project-faro.html','project-manu-os.html','project-underyard.html'];
 const controls=[...root.querySelectorAll('[data-ap]')],pause=root.querySelector('.ap-pause'),link=root.querySelector('.ap-link');
-const assets=[null,{url:'assets/faro-app-home.png',crop:[25,29,186,49],kind:'faro'},{url:'assets/underyard-title.jpg',crop:[398,37,402,198],kind:'under'}];
+const assets=[null,{url:'assets/faro-app-home.png',crop:[25,29,186,49],kind:'faro'},null,{url:'assets/underyard-title.jpg',crop:[398,37,402,198],kind:'under'}];
 let W=0,H=0,dpr=1,particles=[],ambient=[],maps=[],sources=[],idx=0,raf=0,previous=0,elapsed=0,visible=true,paused=reduced.matches,pointer=null,manual=false,ready=false;
 const rand=(a,b)=>a+Math.random()*(b-a),clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 const polygon=[[0.02,.43],[.07,.29],[.18,.22],[.25,.23],[.34,.06],[.45,0],[.60,.02],[.70,.20],[.82,.24],[.96,.18],[.96,.42],[1,.56],[.98,.79],[.85,.87],[.66,.87],[.55,1],[.45,.97],[.34,.88],[.12,.87],[.01,.72]];
@@ -483,7 +496,7 @@ function move(e){if(paused||reduced.matches)return;if(e.pointerType==='touch'&&(
 canvas.addEventListener('pointerdown',e=>{if(paused||reduced.matches)return;pointer={id:e.pointerId,x:e.offsetX,y:e.offsetY,dx:0,dy:0};try{canvas.setPointerCapture(e.pointerId)}catch{}move(e)});canvas.addEventListener('pointermove',move);for(const event of ['pointerup','pointercancel','pointerleave','lostpointercapture'])canvas.addEventListener(event,()=>{pointer=null;elapsed=0});
 controls.forEach((b,i)=>b.addEventListener('click',()=>{manual=true;select(i)}));pause.addEventListener('click',()=>{manual=false;setPause(!paused)});
 document.addEventListener('visibilitychange',schedule);if(reduced.addEventListener)reduced.addEventListener('change',e=>setPause(e.matches));
-Promise.all(assets.map(load)).then(images=>{sources=images;ready=true;resize();root.classList.add('ap-ready');root.dataset.assetStatus=images.slice(1).every(Boolean)?'loaded':'fallback';if(typeof ResizeObserver!=='undefined')new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);if(typeof IntersectionObserver!=='undefined')new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule()}).observe(root);setPause(reduced.matches)});
+Promise.all(assets.map(load)).then(images=>{sources=images;ready=true;resize();root.classList.add('ap-ready');root.dataset.assetStatus=assets.every((asset,i)=>!asset||Boolean(images[i]))?'loaded':'fallback';if(typeof ResizeObserver!=='undefined')new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);if(typeof IntersectionObserver!=='undefined')new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule()}).observe(root);setPause(reduced.matches)});
 })();
 </script>
 </body>
