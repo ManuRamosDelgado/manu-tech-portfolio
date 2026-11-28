@@ -10,6 +10,7 @@ Los proyectos se desarrollan con uso intensivo de IA como copiloto. Las decision
 ## Selección de proyectos (noviembre de 2026)
 
 - **FARO:** I+D en coordinación de agentes IA; núcleo Python inicial en pruebas, sin despliegue comercial.
+- **MANU OS:** sistema federado de coordinación de proyectos, agentes, recursos y evidencias; desarrollo interno, no producto comercial terminado.
 - **UNDERYARD:** prototipo jugable de estrategia de hormigas en Unity 6, en pruebas y no publicado en tiendas.
 
 La selección pública del portfolio y CV web refleja los proyectos activos. Las referencias anteriores de proyectos abandonados no forman parte del escaparate actual.
