@@ -1,5 +1,5 @@
 {
-  "version": "V65.10.5",
+  "version": "V65.10.6",
   "candidate": "0057a3b0647d07af91182f622549ee8c35afd3c3",
   "files": {
     "Manu_Ramos_Delgado_CV.pdf": "0ed97d26f8320bc3d701e671f23156d88a580a664da50cecbe7b1345a9d63a93",
@@ -57,15 +57,16 @@
     "media-fit.css": "63c2966505be28157bae456d186d6529a43cb69fa2365c9f905f896065879c27",
     "navigation.css": "e954dd080438d07c1bcff3ce5f2664a717e2b3c7f3f831a733ea0176d92d3979",
     "particle-titles-v65-7.js": "cc80694aa14c95f147a3d06ab831587e21cf585f02459bdf139f35ed7fddad81",
-    "project-faro.html": "2d673ba3a3c6f9338da88b3759be166dbb2504543a87464945a76e729fa78ab4",
-    "project-manu-os.html": "c32b151ff0137e4ddd0e8030c50bbc5c0aa70fa979f7745aca8f6f430c8918bb",
+    "project-faro.html": "c031a3a74510fc42966e4cd72e9a40e42012f0d1e6b6383eb6c8ddf5dcc9f8b7",
+    "project-manu-os.html": "8de47f930dc37629aa3cf929aeacd76c9c6461fcf7e30372f8e8df30896c493e",
     "project-scroll-v65-5.js": "7367d2884244eea2fbe36cd75942a88512608265e00fd11cec9e79e9df0b668d",
     "project-transition.css": "b672e13c573d13e5bcaf2870fa8e834aa9479e9c9c848f82c02d16e31ab2fbed",
     "project-transition.js": "a27a865f3129292b5fc2f60df576f716c0124ecf22ebca05505765cb6dd6ce9d",
-    "project-underyard.html": "30e237d81e4b93a8a8c7eb12f34c84537f642a9336c6916b6fc6b3c71ba03ab2",
-    "project-ya-en-orden.html": "c7fb8400a32feec3818fda5af377dd5a38736c7fdf174163611ce01b28acb942",
+    "project-underyard.html": "6516f1fcd10890a74b502d5ae679f152f2ba7a8eec5b72aa6432ec0342a2691c",
+    "project-ya-en-orden.html": "1f223ffe9c29b857980581d75d28d1942e4c9aa32b2a1f5d36ed0639b2ed0ec2",
     "scroll-ribbon-v65-3.js": "efefc348090037b27c3fe694bd5a43f6d19b1fde4afc0546c54214b2db17e36b",
     "underyard-media.css": "e71cefc1809eb001a01d1dc8f9e639561f024af359a250b71c58ef7ce443b4d6",
     "unified.css": "a51ad39ee231192dd7b58b73b309242a68c4e46571241bb7d96ea3284983e7e7"
-  }
+  },
+  "change": "Public engineering showcase links; layout and home unchanged"
 }
