@@ -1,0 +1,15 @@
+/* V59: focus, touch targets, progressive disclosure and reduced motion. */
+a.skip{position:fixed;top:12px;left:12px;z-index:2147483001;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+a.skip:focus{width:auto;height:auto;clip-path:none;overflow:visible;white-space:normal;padding:12px 18px;background:#fff;color:#111;border:2px solid #111;border-radius:4px;outline:3px solid #fff;outline-offset:3px}
+:where(a,button,input,summary):focus-visible{outline:3px solid #a7661d;outline-offset:4px}
+main:focus{outline:none}
+@media(max-width:720px){
+ :where(a.plain,.case-heading>a,.nav a,.word-controls button,.logo-pause,.mast a,.footnotes summary,.links a,footer a,.tools button,.controls button){min-height:44px;min-width:44px;box-sizing:border-box}
+ :where(a.plain,.case-heading>a,.nav a,.mast a,.links a,footer a){display:inline-flex;align-items:center}
+ .footnotes summary{align-content:center}
+ .tools span#status{display:inline!important}
+ .tools{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.project-curtain{display:none!important}}
+
+@media(max-width:720px){a.cv-back,a[href^="project-"]{min-height:44px}a.cv-back,body a[href^="project-"]:not(.project):not(.eco-caption){display:inline-flex;align-items:center;min-width:44px}}

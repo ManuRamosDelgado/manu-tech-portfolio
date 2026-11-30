@@ -8,11 +8,11 @@ const send=document.getElementById("assistantSend");
 const messagesEl=document.getElementById("assistantMessages");
 const starters=document.getElementById("starterPrompts");
 const status=document.getElementById("assistantStatus");
-const history=[];
+const history=[];let ready=false,localMode=false,returnFocus=launcher;
 
 if(!launcher||!panel||!input||!send||!messagesEl)return;
-launcher.hidden=true;
 if(config.enabled===false)return;
+launcher.hidden=false;
 
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[c]));
 
@@ -28,14 +28,38 @@ function scrollBottom(){requestAnimationFrame(()=>messagesEl.scrollTop=messagesE
 function setOpen(open){
   panel.classList.toggle("open",open);
   panel.setAttribute("aria-hidden",String(!open));
-  if(open)setTimeout(()=>input.focus(),80);
+  launcher.setAttribute("aria-expanded",String(open));panel.inert=!open;if(open){close.focus()}else returnFocus.focus();
 }
 
-launcher.addEventListener("click",()=>setOpen(!panel.classList.contains("open")));
+launcher.addEventListener("click",()=>{returnFocus=launcher;setOpen(!panel.classList.contains("open"))});
+document.getElementById("assistantInvitation")?.addEventListener("click",e=>{returnFocus=e.currentTarget;setOpen(true)});
 close.addEventListener("click",()=>setOpen(false));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.classList.contains("open"))setOpen(false)});
 
+const records=[
+ {label:"YA EN ORDEN",url:"project-ya-en-orden.html",pattern:/ya en orden|yaenorden|fotos|recuerdos|duplicad|album|photokit|vision|swift|iphone|android/,answer:"YA EN ORDEN es una aplicación nativa para iPhone en desarrollo. Ayuda a explorar fotografías por fecha o tema, revisar fotos similares y proponer álbumes. Cualquier eliminación requiere selección, revisión y confirmación. La agrupación facial y los asistentes de IA son opcionales. La evidencia disponible es una captura real de bienvenida de la build 21 en simulador; no acredita una publicación comercial ni una versión Android."},
+ {label:"FARO",url:"project-faro.html",pattern:/faro|taskledger/,answer:"FARO es una plataforma de agentes de IA en desarrollo: tareas, historial persistente, aprobaciones y verificación. Tiene una landing pública y una interfaz protegida. El backend y los agentes siguen en pruebas; no hay beta SaaS comercial abierta."},
+ {label:"MANU OS",url:"project-manu-os.html",pattern:/manu os|manuos|checkpoints|federad|workers/,answer:"MANU OS es un sistema interno de coordinación de proyectos independientes, agentes y recursos. Conserva la continuidad mediante estados verificables, repositorios, checkpoints y controles de autorización. Está en desarrollo, no se presenta como producto comercial terminado."},
+ {label:"UNDERYARD",url:"project-underyard.html",pattern:/underyard|hormig|unity|videojuego|colonia/,answer:"UNDERYARD es un prototipo jugable de estrategia y simulación de colonias de hormigas para móvil, desarrollado con Unity y C#. Explora recolección, feromonas, gestión del nido y colonias rivales. Quedan pendientes la validación en iPhone y la publicación."},
+ {label:"Currículum",url:"cv.html",pattern:/curriculum|\bcv\b|experiencia|trayectoria|perfil|formacion|idiomas|habilidades|capacidades|tecnologias/,answer:"El perfil combina experiencia en operaciones y gestión empresarial con aprendizaje autodidacta y desarrollo tecnológico. Consulta el currículum web para revisar la trayectoria, formación y capacidades documentadas."}
+];
+function guideAnswer(text){
+ const normalized=text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+ if(/precio|cuanto cuesta|contratar|salario|licencia|fecha de lanzamiento|cuando sale|disponible en app store/.test(normalized))return {answer:"La guía local no dispone de precios, fechas comerciales ni condiciones de contratación confirmadas. Consulta la ficha correspondiente o contacta directamente.",evidence:records.filter(r=>r.pattern.test(normalized)).map(r=>({label:r.label,url:r.url})),contact_offer:true};
+ if(/contact|correo|telefono|hablar con|colabor|entrevista/.test(normalized))return {answer:"Puedes contactar directamente por los canales del portfolio. Esta guía no envía mensajes ni datos personales.",contact_offer:true};
+ const matches=records.filter(r=>r.pattern.test(normalized));
+ if(matches.length)return {answer:matches.map(r=>r.answer).join("\n\n"),evidence:matches.map(r=>({label:r.label,url:r.url}))};
+ if(/proyectos|portfolio|que construye|que hace/.test(normalized))return {answer:"El portfolio recoge cuatro proyectos: FARO, MANU OS, UNDERYARD y YA EN ORDEN. Todos tienen una ficha con su alcance y estado de desarrollo.",evidence:records.slice(0,4).map(r=>({label:r.label,url:r.url}))};
+ return {answer:"No tengo una respuesta documentada para esa pregunta. Esta guía local no genera respuestas de IA. Puedes consultar una ficha o abrir el asistente original.",evidence:records.map(r=>({label:r.label,url:r.url}))};
+}
+function activateGuide(){
+ localMode=true;ready=true;input.disabled=false;send.disabled=false;
+ status.textContent="Guía local · sin IA";
+ document.getElementById("assistantFallback").hidden=false;
+ if(new URLSearchParams(location.search).get("assistant")==="1")setOpen(true);
+}
 async function revealLauncherWhenReady(){
+  if(location.hostname!=="manuramosdelgado.github.io"){activateGuide();return}
   if(config.requireReady){
     const endpoint=config.healthEndpoint||(config.endpoint?config.endpoint.replace(/\/v1\/chat(?:\?.*)?$/,"/health"):"");
     if(!endpoint)return;
@@ -44,11 +68,11 @@ async function revealLauncherWhenReady(){
     try{
       const res=await fetch(endpoint,{headers:{"accept":"application/json"},signal:controller.signal});
       const health=await res.json().catch(()=>({}));
-      if(!res.ok||health.readyForPublic!==true)return;
-    }catch{return}
+      if(!res.ok||health.readyForPublic!==true)throw new Error("not_ready");
+    }catch{activateGuide();return}
     finally{clearTimeout(timer)}
   }
-  launcher.hidden=false;
+  ready=true;status.textContent="Disponible";input.disabled=false;send.disabled=false;launcher.hidden=false;
   if(new URLSearchParams(location.search).get("assistant")==="1")setOpen(true);
 }
 revealLauncherWhenReady();
@@ -189,7 +213,7 @@ function appendAssistant(payload){
     payload.evidence.forEach(item=>{
       const el=item.url?document.createElement("a"):document.createElement("span");
       el.textContent=item.label;
-      if(item.url)el.href=item.url;
+      if(item.url){try{const u=new URL(item.url,"https://manuramosdelgado.github.io/");if(["https:","http:"].includes(u.protocol))el.href=localMode&&records.some(r=>r.url===item.url)?item.url:u.href}catch{}}
       strip.appendChild(el);
     });
     body.appendChild(strip);
@@ -215,25 +239,27 @@ function autoResize(){
 }
 
 input.addEventListener("input",autoResize);
-input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();submit()}});
+input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();submit()}});
 send.addEventListener("click",()=>submit());
 starters?.querySelectorAll("button").forEach(btn=>btn.addEventListener("click",()=>submit(btn.textContent)));
 
 async function submit(preset){
   const text=String(preset||input.value).trim();
-  if(!text||send.disabled)return;
+  if(!ready||!text||send.disabled)return;
   starters?.remove();
   input.value="";
   autoResize();
   appendUser(text);
   history.push({role:"user",content:text});
   if(history.length>18)history.splice(0,history.length-18);
+  if(localMode){const result=guideAnswer(text);appendAssistant(result);status.textContent="Guía local · sin IA";return;}
   send.disabled=true;
   status.textContent="Pensando";
   appendTyping();
 
   try{
     const res=await fetch(config.endpoint,{
+      signal:AbortSignal.timeout(30000),
       method:"POST",
       headers:{"content-type":"application/json"},
       body:JSON.stringify({messages:history})
@@ -258,7 +284,7 @@ async function submit(preset){
     status.textContent="No disponible";
   }finally{
     send.disabled=false;
-    input.focus();
+    if(panel.classList.contains("open"))input.focus();
   }
 }
 })();

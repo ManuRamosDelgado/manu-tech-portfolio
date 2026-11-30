@@ -1,0 +1,7 @@
+/* Quiet navigation: stable touch targets and current section. */
+.nav nav>a,.nav nav>button{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.nav nav>a[aria-current]{text-decoration:underline;text-underline-offset:5px}
+.nav nav>a.cv-link[aria-current]{background:var(--ink);color:var(--paper);text-decoration:none}
+.nav .brand{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:700px){.nav nav{gap:10px}.nav nav>a:not(.cv-link){padding-inline:2px}.nav nav>button{padding-inline:2px}}
+@media(max-width:350px){.nav nav{gap:5px}.nav nav>a:not(.cv-link),.nav nav>button{padding-inline:1px}}

@@ -1,0 +1,22 @@
+/* V45 — native image proportions, preserve every pixel of product evidence. */
+#proyectos .project .visual.faro{aspect-ratio:auto;display:block;padding:clamp(12px,2vw,28px)}
+#proyectos .project .visual.faro img{width:100%;height:auto}
+#proyectos .project .visual.underyard{aspect-ratio:auto;display:block;padding:0}
+#proyectos .project .visual.underyard img{width:100%;height:auto;object-fit:contain}
+#proyectos .project .visual.orden-visual{aspect-ratio:auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:center;justify-items:center;padding:clamp(15px,3vw,42px)}
+#proyectos .project .orden-logo{width:min(65%,150px);height:auto;max-width:150px}
+#proyectos .project .orden-screen{width:min(100%,260px);height:auto;max-width:100%;max-height:none}
+.case .case-main-image .visual.faro,.case .case-main-image .visual.underyard{display:block}
+.case .case-main-image .visual.faro img{display:block;margin-inline:auto}
+.case .case-main-image .visual.underyard img{display:block;width:100%;height:auto}
+.case-faro .gallery figure:nth-child(2) img{width:min(100%,393px);height:auto;max-height:none;margin-inline:auto}
+.case-faro .mobile-evidence-jump{display:none}
+@media(max-width:700px){
+ #proyectos .project .visual.orden-visual{gap:15px;padding:18px;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr)}
+ #proyectos .project .orden-logo{width:min(82%,110px)}
+ #proyectos .project .orden-screen{width:min(100%,190px)}
+ .case-faro .mobile-evidence-jump{display:inline-flex;align-items:center;min-height:44px;font-weight:750;font-size:12px;text-decoration:underline;text-underline-offset:4px;margin-top:8px}
+ .case-faro .gallery figure:nth-child(2){order:-1}
+ .case-faro #mobile-evidence{scroll-margin-top:20px}
+ .case-faro .gallery figure:nth-child(2) img{max-height:none}
+}
