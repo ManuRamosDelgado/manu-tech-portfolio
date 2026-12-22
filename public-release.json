@@ -4,6 +4,8 @@
   "files": {
     "Manu_Ramos_Delgado_CV.pdf": "0ed97d26f8320bc3d701e671f23156d88a580a664da50cecbe7b1345a9d63a93",
     "access.css": "7dfbf771006bb59bcda69bf2c8ff2aec010beefa1b8b03d391708bb981b58f53",
+    "assets/editorial-mil-logo-display.webp": "84430c671b4c1852a167df3b5be94a4bc880477e2d096044cc04baec6ba826da",
+    "assets/editorial-mil-logo.webp": "ea621619d7ebcf9a5ae8cbfe53d7bb75772751b591f9d35697599d4f72f623b5",
     "assets/editorial-mil-particle-mask.png": "607ee2207ea67eaf91e77b4d55f72c6bcf286f9f4a07bf590dc4ad8492a4f231",
     "assets/faro-monochrome-master.svg": "f14454edcd592c697c057c391239f54b7f4fd3def6d874de25cadc779cb10e43",
     "assets/faro-web-demo-display.webp": "9f6e2dfd2f52a4a875f4b025f76bbf12f4c78f213d5fbcea92e2f70f5f4e694a",
@@ -53,12 +55,12 @@
     "hero-organic-engine.js": "e1fec4a084b765cc26cbbabb9517d3e64776d89a66cab617df811d7b77ccc32e",
     "hero.js": "dcf052511a157d100ecba2f51ac4d22de035acb8928baab6dd0205233b8cfdcf",
     "home-v65-1.css": "17cb2a974c4d97a57e13e4eaa353008bc77e4ffe8bddf5eedc20ae95f170ab73",
-    "index.html": "4ac8dbdf4a78a432a77f90886ce7f1e44a5dcb4703a84d58e648437a80628364",
+    "index.html": "60a1faa8a4b9c4236657a8b2755685f9b84f65618c3baf6a315043a4907f42ed",
     "logos.js": "dda57253d85142dc778d19597ffa1a700f39a98e1915347fc269ae96e1feff36",
     "media-fit.css": "63c2966505be28157bae456d186d6529a43cb69fa2365c9f905f896065879c27",
     "navigation.css": "e954dd080438d07c1bcff3ce5f2664a717e2b3c7f3f831a733ea0176d92d3979",
     "particle-titles-v65-7.js": "0252d4f46e140a0f741db4ff1876a0088f565f909f4a2a846b8c890a8556903b",
-    "project-editorial-mil.html": "acabb49c97ff578abe50d1964f107c31fd5b80ec47cf6c71524eed0f9286f1f5",
+    "project-editorial-mil.html": "5f010cc214a41c3bfa959c7d29686e2931308b97c83fdcbdf8386443a68cac8c",
     "project-faro.html": "2e8311456cd312e597234b2d2d67ed8b83db365fb5129320c88da63f6984580d",
     "project-manu-os.html": "1708ab5909af123e8fb455d1ee36853aeba06d37f12552624238dee9b3d0926d",
     "project-scroll-v65-5.js": "7367d2884244eea2fbe36cd75942a88512608265e00fd11cec9e79e9df0b668d",
@@ -69,5 +71,5 @@
     "underyard-media.css": "e71cefc1809eb001a01d1dc8f9e639561f024af359a250b71c58ef7ce443b4d6",
     "unified.css": "a51ad39ee231192dd7b58b73b309242a68c4e46571241bb7d96ea3284983e7e7"
   },
-  "change": "Revisión 2026-12-22 (V65.15.0): la ficha de FARO estrena capturas de la web comercial en vivo (faroia.app, en modo oscuro): la portada con el faro y su haz, la oferta por pasos, los precios sin letra pequeña y la demostración pública con datos ficticios, también en el móvil; se retiran las capturas del laboratorio CP072 de la etapa anterior y la tarjeta de FARO del índice usa la nueva portada. Además, el morph de partículas del héroe incluye EDITORIAL MIL como cuarta identidad, con máscara propia, en la secuencia junto a FARO, MANU OS y UNDERYARD."
+  "change": "Revisión 2026-12-22 (V65.15.0): la ficha de FARO estrena capturas de la web comercial en vivo (faroia.app, en modo oscuro): la portada con el faro y su haz, la oferta por pasos, los precios sin letra pequeña y la demostración pública con datos ficticios, también en el móvil; se retiran las capturas del laboratorio CP072 de la etapa anterior y la tarjeta de FARO del índice usa la nueva portada. La ficha de EDITORIAL MIL estrena su logotipo oficial (propuesta 3 elegida por Manu: MIL en blanco sobre negro, la I como canto de un libro) como imagen de marca en su ficha y en su tarjeta del índice. Además, el morph de partículas del héroe incluye EDITORIAL MIL como cuarta identidad, con máscara propia, en la secuencia junto a FARO, MANU OS y UNDERYARD."
 }
