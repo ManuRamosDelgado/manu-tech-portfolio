@@ -1,6 +1,6 @@
 {
- "version": "V65.16.0",
- "candidate": "b184ea915dc7484fde7b4fb0ad14698ec21313ca",
+ "version": "V65.17.0",
+ "candidate": "ca1f2b354cd85a5616a3b117f5d1aa1b1580125c",
  "files": {
   "Manu_Ramos_Delgado_CV.pdf": "0ed97d26f8320bc3d701e671f23156d88a580a664da50cecbe7b1345a9d63a93",
   "access.css": "7dfbf771006bb59bcda69bf2c8ff2aec010beefa1b8b03d391708bb981b58f53",
@@ -38,7 +38,7 @@
   "assets/underyard-patio-panoramica.webp": "905c2275a9d2e2accac629f26044debd5a072dc97e9ed235061c971f6e71d579",
   "assets/underyard-preview.jpg": "00957100358aa475d72ad0babaac05b387973dfd821bed014161de3c82a702b3",
   "assets/underyard-trailer-panoramico.mp4": "60865ceae5d91f71ea8c7818145901f5f98094200e1b9dd61d7f59823f1ea826",
-  "assistant-config.js": "fb04f2670704c5f028d092ffe4ba2fc34132efef6875d8010d655c605e25b4f7",
+  "assistant-config.js": "6c4ee477f80a93e0f862b34f8b2c331c84ffa312ad07badd5acac42e3fa8b364",
   "assistant-widget.js": "33a14bd7c2b2ea91007cce194b9791ea340d0dedb9f33deb87a4dd3253c2f355",
   "cloud-evidence.css": "2fa7690a834ae7ec66f2a63439173eca9bbc4e2ef3e7c3eb40cdf244e794dc07",
   "concierge.css": "75d058e0f7a5c0ba58a91e72a2fa64a31c41ec5dc00a1d55319bf044712b0ce9",
