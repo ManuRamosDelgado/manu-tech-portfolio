@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const brands={'project-faro.html':['FARO','faro-monochrome-master.svg'],'project-manu-os.html':['MANU OS','manu-os-monochrome.svg'],'project-underyard.html':['UNDERYARD','underyard-particle-mask.png'],'project-ya-en-orden.html':['YA EN ORDEN','orden-particle.svg']};
+const brands={'project-faro.html':['FARO','faro-monochrome-master.svg'],'project-manu-os.html':['MANU OS','manu-os-monochrome.svg'],'project-underyard.html':['UNDERYARD','underyard-particle-mask.png']};
 const root=new URL('./',location.href),page=location.pathname.split('/').pop(),pref=matchMedia('(prefers-reduced-motion: reduce)'),key='mr-transition-v58';let pending=null,curtain=null,timer=0,raf=0;
 const images=new Map();if(!pref.matches)for(const [name,file] of Object.values(brands)){const im=new Image();im.src=new URL('assets/'+file,root);images.set(name,im);}
 function clear(){clearTimeout(timer);cancelAnimationFrame(raf);timer=raf=0;curtain?.remove();curtain=null;pending=null;}

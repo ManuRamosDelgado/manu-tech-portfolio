@@ -6,7 +6,7 @@ root.classList.add('particle-titles-armed');
 let initialized=false,observer;
 const fallback=setTimeout(()=>{if(!initialized)root.classList.remove('particle-titles-armed')},2400);
 const active=new Map(),clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>t*t*(3-2*t);
-const modes={'faro':'left','manu-os':'right','underyard':'bottom','ya-en-orden':'orbit'};
+const modes={'faro':'left','manu-os':'right','underyard':'bottom'};
 let titles=[];
 function finish(h){
  observer?.unobserve(h);
