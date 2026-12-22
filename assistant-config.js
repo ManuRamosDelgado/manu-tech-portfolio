@@ -1,1 +1,1 @@
-window.PORTFOLIO_ASSISTANT_CONFIG={enabled:true,autoContact:false,requireReady:false,localGuide:true,publicEmail:"manuramosdelgado@gmail.com"};
+window.PORTFOLIO_ASSISTANT_CONFIG={enabled:true,autoContact:false,requireReady:true,endpoint:"https://assistant.141.94.31.83.sslip.io/v1/chat",contactEndpoint:"https://assistant.141.94.31.83.sslip.io/v1/contact",healthEndpoint:"https://assistant.141.94.31.83.sslip.io/health",publicEmail:"manuramosdelgado@gmail.com",publicPhone:"646728430"};
