@@ -55,7 +55,7 @@
     "hero-organic-engine.js": "e1fec4a084b765cc26cbbabb9517d3e64776d89a66cab617df811d7b77ccc32e",
     "hero.js": "dcf052511a157d100ecba2f51ac4d22de035acb8928baab6dd0205233b8cfdcf",
     "home-v65-1.css": "17cb2a974c4d97a57e13e4eaa353008bc77e4ffe8bddf5eedc20ae95f170ab73",
-    "index.html": "ee33275c62313fdf8c376bc2bdaaec0e8a7a49a4539ed9f4acbc800ac5240a54",
+    "index.html": "630af896cd3355c9ebb47c054a92bb6c7a7293c6fc8efa62a76b6cad45877af8",
     "logos.js": "dda57253d85142dc778d19597ffa1a700f39a98e1915347fc269ae96e1feff36",
     "media-fit.css": "63c2966505be28157bae456d186d6529a43cb69fa2365c9f905f896065879c27",
     "navigation.css": "e954dd080438d07c1bcff3ce5f2664a717e2b3c7f3f831a733ea0176d92d3979",
@@ -71,5 +71,5 @@
     "underyard-media.css": "e71cefc1809eb001a01d1dc8f9e639561f024af359a250b71c58ef7ce443b4d6",
     "unified.css": "a51ad39ee231192dd7b58b73b309242a68c4e46571241bb7d96ea3284983e7e7"
   },
-  "change": "Revisión 2026-12-22 (V65.15.0): la ficha de FARO estrena capturas de la web comercial en vivo (faroia.app, en modo oscuro): la portada con el faro y su haz, la oferta por pasos, los precios sin letra pequeña y la demostración pública con datos ficticios, también en el móvil; se retiran las capturas del laboratorio CP072 de la etapa anterior y la tarjeta de FARO del índice usa la nueva portada. La ficha de EDITORIAL MIL estrena su logotipo oficial (propuesta 3 elegida por Manu: MIL en blanco sobre negro, la I como canto de un libro) como imagen de marca en su ficha y en su tarjeta del índice. Además, el morph de partículas del héroe incluye EDITORIAL MIL como cuarta identidad, con máscara propia, en la secuencia junto a FARO, MANU OS y UNDERYARD."
+  "change": "Revisión 2026-12-22 (V65.15.0): la ficha de FARO estrena capturas de la web comercial en vivo (faroia.app, en modo oscuro): la portada con el faro y su haz, la oferta por pasos, los precios sin letra pequeña y la demostración pública con datos ficticios, también en el móvil; se retiran las capturas del laboratorio CP072 de la etapa anterior y la tarjeta de FARO del índice usa la nueva portada. La ficha de EDITORIAL MIL estrena su logotipo oficial (propuesta 3 elegida por Manu: MIL en blanco sobre negro, la I como canto de un libro) como imagen de marca en su ficha y en su tarjeta del índice. Además, el morph de partículas del héroe incluye EDITORIAL MIL como cuarta identidad, con máscara propia, en la secuencia junto a FARO, MANU OS y UNDERYARD. A petición de Manu, se retira del índice la sección «TAMBIÉN EN MARCHA» («Y además.») completa: era la que contenía las entradas de Oscuro pero cierto y de Talco: caza premios; ninguno de los tres nombres queda en el portfolio."
 }
