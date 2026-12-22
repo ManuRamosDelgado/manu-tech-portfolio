@@ -315,3 +315,5 @@ header.nav a.brand .brand-dot{display:inline;font:inherit;letter-spacing:inherit
  html.engineering-reveal-armed .about-editorial h2[data-reveal-instant="true"]>span,
  html.engineering-reveal-armed .skills h2[data-reveal-instant="true"]{opacity:1;translate:none;transition:none!important}
 }
+
+.hero-bridge{margin-top:14px;font-size:15px}.hero-bridge a{font-weight:800;text-decoration:underline;text-underline-offset:4px}.contact-faro{margin-top:20px;font-size:16px}.contact-form{display:grid;gap:12px;max-width:520px;margin-top:24px}.contact-form label{display:grid;gap:6px;font-size:12px;font-weight:800;letter-spacing:.04em;text-align:left}.contact-form input,.contact-form textarea{font:inherit;font-size:15px;font-weight:400;letter-spacing:0;padding:12px 14px;border:1px solid var(--ink);border-radius:10px;background:#fffdf4;color:var(--ink);width:100%}.contact-form .button{justify-self:start}.contact-form-note{font-size:12px;line-height:1.5;color:#465b2e}@media(max-width:720px){.identity-picker button{padding:10px 6px;min-height:48px}}

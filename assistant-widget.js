@@ -50,16 +50,15 @@ function guideAnswer(text){
  const matches=records.filter(r=>r.pattern.test(normalized));
  if(matches.length)return {answer:matches.map(r=>r.answer).join("\n\n"),evidence:matches.map(r=>({label:r.label,url:r.url}))};
  if(/proyectos|portfolio|que construye|que hace/.test(normalized))return {answer:"El portfolio recoge cuatro proyectos: FARO, MANU OS, UNDERYARD y EDITORIAL MIL. Todos tienen una ficha con su alcance y estado de desarrollo.",evidence:records.slice(0,4).map(r=>({label:r.label,url:r.url}))};
- return {answer:"No tengo una respuesta documentada para esa pregunta. Esta guía local no genera respuestas de IA. Puedes consultar una ficha o abrir el asistente original.",evidence:records.map(r=>({label:r.label,url:r.url}))};
+ return {answer:"No tengo una respuesta documentada para esa pregunta. Esta guía local no genera respuestas de IA. Puedes consultar una ficha o escribir a Manu desde la sección de contacto.",evidence:records.map(r=>({label:r.label,url:r.url}))};
 }
 function activateGuide(){
  localMode=true;ready=true;input.disabled=false;send.disabled=false;
  status.textContent="Guía local · sin IA";
- document.getElementById("assistantFallback").hidden=false;
  if(new URLSearchParams(location.search).get("assistant")==="1")setOpen(true);
 }
 async function revealLauncherWhenReady(){
-  if(location.hostname!=="manuramosdelgado.github.io"){activateGuide();return}
+  if(config.localGuide||!config.endpoint||location.hostname!=="manuramosdelgado.github.io"){activateGuide();return}
   if(config.requireReady){
     const endpoint=config.healthEndpoint||(config.endpoint?config.endpoint.replace(/\/v1\/chat(?:\?.*)?$/,"/health"):"");
     if(!endpoint)return;
