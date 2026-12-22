@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const stage=document.querySelector('#word-stage'),canvas=document.querySelector('#word'),ctx=canvas.getContext('2d'),pause=document.querySelector('#pause'),label=document.querySelector('#identity-name'),pref=matchMedia('(prefers-reduced-motion: reduce)');
 if(!ctx)return;
-const names=['faro','manu-os','underyard'],paths=['faro-monochrome-master.svg','manu-os-monochrome.svg','underyard-particle-mask.png'],TAU=Math.PI*2;
+const names=['faro','manu-os','underyard','editorial-mil'],paths=['faro-monochrome-master.svg','manu-os-monochrome.svg','underyard-particle-mask.png','editorial-mil-particle-mask.png'],TAU=Math.PI*2;
 let touchField={x:0,y:0,amp:0};let shapes={},sources=[],points=[],w=0,h=0,dpr=1,visible=false,paused=pref.matches,raf=0,timer=0,resizeTimer=0,last=0,elapsed=0,phase='idle',shape='faro',sequence=false,seqIndex=0,held=false,activePointer=null,prev={x:-999,y:-999},ready=false,duration=2350,flowAngle=0;
 const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>x*x*(3-2*x);
 function rand(seed){let x=seed>>>0;return()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296}}
@@ -42,7 +42,7 @@ function drawTransition(){
  ctx.globalAlpha=1;stage.dataset.phase=phase;stage.dataset.shape=shape;stage.dataset.touchShift=points.reduce((peak,p)=>Math.max(peak,Math.hypot(p.mx||0,p.my||0)),0).toFixed(2);
  stage.dataset.sourceWhite=String(sourceWhite);stage.dataset.retainedWhite=String(retainedWhite);stage.dataset.mixedInk=String(mixed);
 }
-function select(name){shape=name;label.textContent={'faro':'FARO','manu-os':'MANU OS','underyard':'UNDERYARD'}[name];stage.dataset.shape=name}
+function select(name){shape=name;label.textContent={'faro':'FARO','manu-os':'MANU OS','underyard':'UNDERYARD','editorial-mil':'EDITORIAL MIL'}[name];stage.dataset.shape=name}
 function settle(){stop();held=false;activePointer=null;touchField.amp=0;phase='idle';for(const p of points){p.x=p.tx;p.y=p.ty;p.vx=p.vy=p.mx=p.my=0;if(p.nextInk!==undefined){p.ink=p.nextInk;delete p.nextInk}}draw();scheduleIdle()}
 function scheduleIdle(){if(allowed())timer=setTimeout(()=>morph(names[(names.indexOf(shape)+1)%names.length]),1900+Math.random()*1100)}
 function morph(name){if(!ready)return;stop();select(name);const t=shapes[name];duration=2100+Math.random()*1000;flowAngle=Math.random()*TAU;for(let i=0;i<points.length;i++){const p=points[i];p.ox=p.x;p.oy=p.y;p.tx=t[i].x;p.ty=t[i].y;p.nextInk=t[i].ink;p.vx=p.vy=0;p.mx=p.my=0;p.delay=Math.random()*.29;p.bend=(Math.random()-.5)*.65;p.seed=Math.random()*TAU;p.wind=Math.random()}elapsed=0;phase='morph';stage.dataset.phase=phase;if(paused||!allowed()){settle();return}schedule()}

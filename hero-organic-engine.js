@@ -1,5 +1,5 @@
 // Original GPU logo morph: CPU sampling only at load; one draw call per frame.
-export const brands=[['FARO','faro-monochrome-master.svg'],['MANU OS','manu-os-monochrome.svg'],['UNDERYARD','underyard-particle-mask.png']];
+export const brands=[['FARO','faro-monochrome-master.svg'],['MANU OS','manu-os-monochrome.svg'],['UNDERYARD','underyard-particle-mask.png'],['EDITORIAL MIL','editorial-mil-particle-mask.png']];
 const H='#version 300 es\nprecision highp float;\n';
 const V=H+`layout(location=0)in vec3 a;layout(location=1)in vec3 b;uniform float progress,time,aspect,dpr,force,designAspect,art,organic;uniform vec4 flow;uniform vec2 pointer;out float shade;out float energy;
 float hash(float x){return fract(sin(x*127.1+311.7)*43758.5453);}
