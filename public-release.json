@@ -1,5 +1,5 @@
 {
-  "version": "V65.11.0",
+  "version": "V65.12.0",
   "candidate": "b184ea915dc7484fde7b4fb0ad14698ec21313ca",
   "files": {
     "Manu_Ramos_Delgado_CV.pdf": "0ed97d26f8320bc3d701e671f23156d88a580a664da50cecbe7b1345a9d63a93",
@@ -32,12 +32,12 @@
     "assets/underyard-preview.jpg": "00957100358aa475d72ad0babaac05b387973dfd821bed014161de3c82a702b3",
     "assets/underyard-trailer-panoramico.mp4": "60865ceae5d91f71ea8c7818145901f5f98094200e1b9dd61d7f59823f1ea826",
     "assistant-config.js": "18b65741cf2f39c194e65c140582645d3f68bfb42ed395a4501f888543c12c0c",
-    "assistant-widget.js": "7ee9a524ea0ee65fadd50021133b85b0778b2faa1eb68d25f86a8ad8ed689f0e",
+    "assistant-widget.js": "df0f8cc4a5622e5dab1b96b6046524c31798f09948b1cc85e6ddb9838b51bd79",
     "cloud-evidence.css": "2fa7690a834ae7ec66f2a63439173eca9bbc4e2ef3e7c3eb40cdf244e794dc07",
     "concierge.css": "75d058e0f7a5c0ba58a91e72a2fa64a31c41ec5dc00a1d55319bf044712b0ce9",
     "continuity.css": "48768bd307fec1b54f92757d9d4ba2e6949aada3b8d3d714e493fb9903f8ebc3",
     "continuity.js": "a1e19f6745ba8193ed33b21506651cd0cefe0f9fbbd0d5b4e59e0dab8e3ee5ee",
-    "cv.html": "9f5be06add0dcee9f5bc136f11fa9299e43e6158d8dc62b06fb0b22a324165d1",
+    "cv.html": "f239584ca8b0fbface2845d8ff9bb6cf74fc1e6bb1fa1ac2d1acced92090dd30",
     "design.css": "cbeb0799970828d89a0f2ae0b6165889c6d98a317286d56ed34f2bbbf52386ca",
     "editorial.css": "a86d4b751cb6e2279f6bc30f65fc621b8e45c8203d4925f69de78ba0d92ccd8b",
     "editorial.js": "d0f645e41fa0dbefea5a5d883984a7b1d60f034a01ae3c0d4280ec37b2050b7a",
@@ -48,13 +48,13 @@
     "hero-organic-engine.js": "4f1f15033492721b43bf3010f0e73f0afb8ad08c0faa3d180bbe30b372de1e16",
     "hero.js": "f1c9ee9d84d70fbc423bc3f57de4237d61cc442903c77a496dc72b2610402a2e",
     "home-v65-1.css": "17cb2a974c4d97a57e13e4eaa353008bc77e4ffe8bddf5eedc20ae95f170ab73",
-    "index.html": "1d88fad8de83876c6d89c1c61bac82aaf37459418f74929f759c297914034d0d",
+    "index.html": "d8771731d0040ca9eabe1762ba6516fb62c98649334f673342591646e360ef61",
     "logos.js": "dda57253d85142dc778d19597ffa1a700f39a98e1915347fc269ae96e1feff36",
     "media-fit.css": "63c2966505be28157bae456d186d6529a43cb69fa2365c9f905f896065879c27",
     "navigation.css": "e954dd080438d07c1bcff3ce5f2664a717e2b3c7f3f831a733ea0176d92d3979",
     "particle-titles-v65-7.js": "0252d4f46e140a0f741db4ff1876a0088f565f909f4a2a846b8c890a8556903b",
     "project-editorial-mil.html": "acabb49c97ff578abe50d1964f107c31fd5b80ec47cf6c71524eed0f9286f1f5",
-    "project-faro.html": "97ea8c85ba4ff4654e49a0711898b2319f46e964358cae93c1bc636690b1b163",
+    "project-faro.html": "14051a68549f18dcbfd8877cc1420f46d0c2264654802df5b49f7dbe181df3dc",
     "project-manu-os.html": "1708ab5909af123e8fb455d1ee36853aeba06d37f12552624238dee9b3d0926d",
     "project-scroll-v65-5.js": "7367d2884244eea2fbe36cd75942a88512608265e00fd11cec9e79e9df0b668d",
     "project-transition.css": "b672e13c573d13e5bcaf2870fa8e834aa9479e9c9c848f82c02d16e31ab2fbed",
@@ -64,5 +64,5 @@
     "underyard-media.css": "e71cefc1809eb001a01d1dc8f9e639561f024af359a250b71c58ef7ce443b4d6",
     "unified.css": "a51ad39ee231192dd7b58b73b309242a68c4e46571241bb7d96ea3284983e7e7"
   },
-  "change": "Revisión 2026-12-22 (aprobada por Manu y publicada como V65.11.0): retirado YA EN ORDEN por completo; ficha de MANU OS reescrita como ecosistema personal en funcionamiento; nueva ficha de EDITORIAL MIL; Underyard con enlace a itch.io pendiente de activación; guía local del asistente y CV alineados con las fichas."
+  "change": "Revisión 2026-12-22 (aprobada por Manu y publicada como V65.12.0): ficha de FARO adaptada al nuevo rumbo generalista — servicios de IA para pymes de cualquier sector, asesoramiento inicial gratuito al frente, precios vigentes (diagnóstico 250 € + IVA, implantación 990 € + IVA, revisión mensual 99 €/mes + IVA, sin permanencia), servicio 100 % en remoto y la conexión entre agentes como diferenciador secundario; tarjeta de portada, guía local del asistente y CV alineados con la ficha."
 }
